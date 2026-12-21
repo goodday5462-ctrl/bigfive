@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5e35b1">
+<meta name="description" content="Тест «16 типов»: 48 утверждений, 5–7 минут. Четыре шкалы E/I, S/N, T/F, J/P, результат сразу на экране.">
+<meta property="og:title" content="Тест «16 типов»">
+<meta property="og:description" content="48 утверждений, 5–7 минут. Узнай свой тип из четырёх букв.">
+<meta property="og:type" content="website">
+<title>Тест «16 типов»</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: #f2eefb; color: #202124; font: 16px/1.45 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 14px; }
+  .top { background: linear-gradient(135deg, #5e35b1, #8e5bd6); color: #fff; padding: 20px 18px; border-radius: 18px; margin-bottom: 12px; }
+  .top h1 { margin: 0; font-size: 21px; line-height: 1.25; }
+  .top p { margin: 6px 0 0; font-size: 13px; opacity: .88; }
+  .card { background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 2px 14px rgba(60, 30, 120, .08); }
+  .meta { display: flex; justify-content: space-between; font-size: 13px; color: #5f6368; margin-bottom: 8px; }
+  .prog { height: 6px; background: #e9e3f5; border-radius: 4px; overflow: hidden; margin-bottom: 12px; }
+  .prog i { display: block; height: 100%; background: #673ab7; border-radius: 4px; transition: width .25s; }
+  .legend { font-size: 13px; color: #5f6368; background: #f6f3fc; border-radius: 10px; padding: 8px 10px; margin-bottom: 4px; }
+  .legend b { color: #673ab7; }
+  .q { padding: 13px 0 12px; border-bottom: 1px solid #f0edf7; }
+  .q:last-of-type { border-bottom: 0; }
+  .qt { font-size: 15px; margin-bottom: 9px; }
+  .opts { display: flex; gap: 8px; }
+  .opt { flex: 1; height: 42px; border: 1.5px solid #d9d2ec; background: #fff; border-radius: 10px; font: 600 15px inherit; color: #5f6368; cursor: pointer; }
+  .opt.on { background: #673ab7; border-color: #673ab7; color: #fff; }
+  .next { width: 100%; height: 50px; margin-top: 14px; border: 0; border-radius: 12px; background: #673ab7; color: #fff; font: 600 16px inherit; cursor: pointer; }
+  .next:disabled { opacity: .4; cursor: default; }
+  .sub { color: #5f6368; font-size: 14px; margin: 4px 0 14px; }
+  h2 { margin: 0 0 4px; font-size: 21px; }
+  h3 { margin: 20px 0 8px; font-size: 17px; }
+  .type { display: flex; gap: 8px; margin: 12px 0 8px; }
+  .type b { width: 54px; height: 58px; display: flex; align-items: center; justify-content: center; font-size: 27px; border-radius: 14px; background: #f1ebfb; color: #5e35b1; }
+  .tname { margin: 0 0 8px; font-size: 19px; font-weight: 600; }
+  .txt { margin: 0 0 12px; font-size: 14px; color: #3c4043; }
+  .ax { display: flex; align-items: center; gap: 10px; margin: 11px 0; font-size: 14px; }
+  .axl, .axr { width: 66px; color: #5f6368; white-space: nowrap; }
+  .axl b, .axr b { color: #202124; }
+  .axr { text-align: right; }
+  .axb { flex: 1; height: 10px; background: #e8eaed; border-radius: 6px; overflow: hidden; }
+  .axb i { display: block; height: 100%; background: #673ab7; border-radius: 6px; }
+  .note { color: #80868b; font-size: 12px; margin: 16px 0 0; }
+  .foot { text-align: center; color: #9aa0a6; font-size: 12px; margin: 14px 0 6px; }
+  .back { display:inline-block; margin:0 0 10px 4px; color:#5e35b1; text-decoration:none; font-size:14px; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Все тесты</a>
+  <div class="top"><h1>Тест «16 типов»</h1><p>48 утверждений, 5–7 минут. Отвечай честно и не думай долго.</p></div>
+  <div class="card" id="quiz"></div>
+  <div class="card" id="result" style="display:none"></div>
+  <div class="foot">16 типов · самоопросник, не диагноз</div>
+</div>
+<noscript><p style="text-align:center">Для прохождения теста включи JavaScript.</p></noscript>
+<script>
+var AX = [
+  { a: 'E', b: 'I', k: 'EI' },
+  { a: 'S', b: 'N', k: 'SN' },
+  { a: 'T', b: 'F', k: 'TF' },
+  { a: 'J', b: 'P', k: 'JP' }
+];
+var TYPES = {
+  ISTJ: ['Хранитель', 'Надёжный и последовательный: ценит порядок, факты и обязательства. На тебя можно положиться, но резкие перемены выбивают из колеи.'],
+  ISFJ: ['Защитник', 'Внимательный и заботливый: помнит детали и незаметно поддерживает близких. Гармония вокруг важнее собственных амбиций.'],
+  INFJ: ['Провидец', 'Глубокий и эмпатичный: видит скрытые смыслы и мотивы людей. Нуждается в тишине, чтобы восстановиться.'],
+  INTJ: ['Стратег', 'Независимый и дальновидный: строит системы и планы на годы вперёд. Ценит компетентность больше, чем светские ритуалы.'],
+  ISTP: ['Мастер', 'Практичный и спокойный: разбирается, как всё устроено, и действует по ситуации. Не любит лишних слов и рамок.'],
+  ISFP: ['Художник', 'Чувствительный и живой: замечает красоту и живёт настоящим моментом. Свобода важнее стабильности.'],
+  INFP: ['Мечтатель', 'Идеалист с богатым внутренним миром: ищет смысл и верность своим ценностям. Мягкий снаружи, упрямый внутри.'],
+  INTP: ['Аналитик', 'Любопытный и логичный: любит идеи, теории и точные объяснения. Рутина и дедлайны — слабое место.'],
+  ESTP: ['Импровизатор', 'Энергичный и рисковый: действует здесь и сейчас, быстро читает ситуацию. Скука для него хуже ошибки.'],
+  ESFP: ['Артист', 'Яркий и спонтанный: заряжает окружающих и живёт эмоциями. Планы на годы — не его жанр.'],
+  ENFP: ['Вдохновитель', 'Энтузиаст идей и людей: заводит связи, зажигает и пробует новое. Финал начатых дел даётся сложнее.'],
+  ENTP: ['Полемист', 'Остроумный и изобретательный: любит спорить, придумывать и ломать шаблоны. Скука — главный враг.'],
+  ESTJ: ['Организатор', 'Практичный и решительный: наводит порядок, ставит задачи и доводит до результата. Ценит ясность и правила.'],
+  ESFJ: ['Хозяин', 'Социальный и заботливый: создаёт уют и поддерживает гармонию в группе. Чувствует ответственность за других.'],
+  ENFJ: ['Наставник', 'Харизматичный и внимательный: вдохновляет людей и чувствует их потребности. Живёт ради общего дела.'],
+  ENTJ: ['Командир', 'Амбициозный и стратегичный: берёт ответственность и ведёт к цели. Нетерпим к медлительности и некомпетентности.']
+};
+// 'E текст' — пункт в сторону E; 'I текст' — в сторону I. Всё по шкале 1–5.
+var Q = (
+  'E Мне легко заговорить с незнакомым человеком.;I После шумного дня мне нужно побыть одному.;S Я больше доверяю фактам, чем догадкам.;N Я часто думаю о будущем и возможностях.;T В споре я опираюсь на аргументы, а не на эмоции.;F Я легко чувствую настроение других людей.;J Я люблю заранее составлять план на день.;P Я легко меняю планы в последний момент.;' +
+  'I Я предпочитаю глубокий разговор один на один большой компании.;N Мне нравятся абстрактные идеи и теории.;F Мне важно, чтобы люди рядом чувствовали себя комфортно.;P Мне комфортнее импровизировать, чем следовать плану.;E Я заряжаюсь энергией от общения с людьми.;S Мне важны конкретные детали и примеры.;T Мне легче дать честную критику, чем промолчать.;J Мне спокойнее, когда дела закрыты заранее.;' +
+  'I Мне сложно поддерживать светскую беседу.;N Я быстро улавливаю общий смысл, не вдаваясь в детали.;F Я часто принимаю решения, слушая сердце.;P Жёсткие правила меня ограничивают.;E Мне нравится быть в центре внимания.;S Я предпочитаю проверенные практикой решения.;T Я принимаю решения, взвешивая плюсы и минусы.;J Я предпочитаю чёткие правила и структуру.;' +
+  'I Я долго обдумываю мысли, прежде чем их озвучить.;N Меня вдохновляют необычные, ещё не проверенные идеи.;F Чужие переживания меня трогают.;P Я часто откладываю дела, но успеваю к сроку.;E Мне комфортно выступать перед группой.;S Я замечаю мелкие детали вокруг себя.;T Мне важнее правильное решение, чем приятное для всех.;J Я довожу дела до конца к сроку.;' +
+  'I Вечеринки меня скорее утомляют, чем заряжают.;N Я люблю рассуждать о смысле и причинах вещей.;F В конфликте я стараюсь сохранить отношения, а не доказать правоту.;P Мне нравится, когда остаётся свобода выбора.;E В компании я обычно говорю больше, чем слушаю.;S Мне ближе «как это работает», чем «что это значит».;T Я редко действую «по велению сердца».;J Незавершённые задачи меня раздражают.;' +
+  'I Мне комфортнее работать в тишине и одиночестве.;N Я предпочитаю новые подходы привычным методам.;F Я стараюсь говорить мягко, чтобы не задеть человека.;P Я начинаю действовать, когда появится настроение.;E Я часто первым начинаю разговор.;S Я планирую дела, опираясь на реальный опыт.;T Я замечаю логические ошибки в рассуждениях.;J Мне нравится, когда всё разложено по местам.'
+).split(';');
+
+function order() {
+  var out = [];
+  for (var r = 0; r < 12; r++) {
+    for (var j = 0; j < 4; j++) {
+      var ax = AX[(j + r) % 4];
+      var pool = Q.filter(function (x) { return x[0] === ax.a || x[0] === ax.b; });
+      var s = pool[r];
+      out.push({ p: s[0], k: ax.k, q: s.slice(2) });
+    }
+  }
+  return out;
+}
+
+var items = order(), answers = items.map(function () { return 0; });
+var PER = 12, page = 0, PAGES = Math.ceil(items.length / PER);
+var quizEl = document.getElementById('quiz'), resEl = document.getElementById('result');
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function done(a, b) { for (var i = a; i < b; i++) if (!answers[i]) return false; return true; }
+
+function render() {
+  var start = page * PER, end = Math.min(start + PER, items.length), h = '';
+  h += '<div class="meta"><span>Часть ' + (page + 1) + ' из ' + PAGES + '</span><span>' + (start + 1) + '–' + end + ' из ' + items.length + '</span></div>';
+  h += '<div class="prog"><i style="width:' + Math.round(start / items.length * 100) + '%"></i></div>';
+  h += '<div class="legend"><b>1</b> — совершенно не согласен, <b>5</b> — полностью согласен</div>';
+  for (var i = start; i < end; i++) {
+    h += '<div class="q"><div class="qt">' + (i + 1) + '. ' + esc(items[i].q) + '</div><div class="opts">';
+    for (var v = 1; v <= 5; v++) h += '<button type="button" class="opt' + (answers[i] === v ? ' on' : '') + '" data-i="' + i + '" data-v="' + v + '">' + v + '</button>';
+    h += '</div></div>';
+  }
+  h += '<button type="button" class="next" id="next"' + (done(start, end) ? '' : ' disabled') + '>' + (page === PAGES - 1 ? 'Показать результат' : 'Далее') + '</button>';
+  quizEl.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+quizEl.addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('.opt') : null;
+  if (b) {
+    var i = +b.getAttribute('data-i'), v = +b.getAttribute('data-v');
+    answers[i] = v;
+    var box = b.parentNode;
+    for (var k = 0; k < box.children.length; k++) box.children[k].className = 'opt' + (box.children[k] === b ? ' on' : '');
+    var start = page * PER, end = Math.min(start + PER, items.length);
+    document.getElementById('next').disabled = !done(start, end);
+  } else if (e.target.id === 'next') {
+    if (page < PAGES - 1) { page++; render(); } else { showResult(); }
+  }
+});
+
+function score() {
+  var res = {};
+  AX.forEach(function (ax) {
+    var sum = 0, n = 0;
+    items.forEach(function (it, i) {
+      if (it.k !== ax.k) return;
+      sum += it.p === ax.a ? answers[i] : 6 - answers[i];
+      n++;
+    });
+    res[ax.k] = Math.round((sum - n) / (4 * n) * 100);
+  });
+  return res;
+}
+
+function showResult() {
+  var s = score();
+  var type = AX.map(function (ax) { return s[ax.k] >= 50 ? ax.a : ax.b; }).join('');
+  var m = TYPES[type] || ['', ''];
+  var h = '<h2>Твой тип</h2>';
+  h += '<div class="type">';
+  for (var i = 0; i < 4; i++) h += '<b>' + type[i] + '</b>';
+  h += '</div>';
+  h += '<p class="tname">' + esc(type) + ' · ' + esc(m[0]) + '</p>';
+  h += '<p class="txt">' + esc(m[1]) + '</p>';
+  h += '<h3>Шкалы</h3>';
+  AX.forEach(function (ax) {
+    var p = s[ax.k];
+    h += '<div class="ax"><div class="axl"><b>' + ax.a + '</b> ' + p + '%</div>' +
+      '<div class="axb"><i style="width:' + Math.max(2, p) + '%"></i></div>' +
+      '<div class="axr">' + (100 - p) + '% <b>' + ax.b + '</b></div></div>';
+  });
+  h += '<p class="note">Тип — удобное упрощение, а не диагноз. Если шкала близка к 50%, ты на границе между полюсами: в разных ситуациях можешь вести себя по-разному.</p>';
+  h += '<button type="button" class="next" id="again">Пройти ещё раз</button>';
+  quizEl.style.display = 'none';
+  resEl.style.display = 'block';
+  resEl.innerHTML = h;
+  window.scrollTo(0, 0);
+  document.getElementById('again').onclick = function () {
+    answers = items.map(function () { return 0; });
+    page = 0;
+    resEl.style.display = 'none';
+    quizEl.style.display = 'block';
+    render();
+  };
+}
+
+render();
+</script>
+</body>
+</html>
