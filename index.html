@@ -52,15 +52,28 @@
   a.test h2 { margin: 0 0 6px; font-size: 19px; }
   a.test p { margin: 0 0 10px; font-size: 14px; color: #5f6368; }
   .go { font-weight: 600; color: #673ab7; font-size: 14px; }
-  .type { display: flex; gap: 8px; margin: 12px 0 8px; }
-  .type b { width: 54px; height: 58px; display: flex; align-items: center; justify-content: center; font-size: 27px; border-radius: 14px; background: #f1ebfb; color: #5e35b1; }
+  .type { display: flex; gap: 8px; margin: 12px 0 10px; }
+  .tl { flex: 1; min-width: 0; text-align: center; }
+  .tl b { display: flex; height: 56px; align-items: center; justify-content: center; font-size: 27px; border-radius: 14px; background: #f1ebfb; color: #5e35b1; }
+  .tl span { display: block; margin-top: 4px; font-size: 11px; line-height: 1.15; color: #5f6368; }
   .tname { margin: 0 0 8px; font-size: 19px; font-weight: 600; }
-  .ax { display: flex; align-items: center; gap: 10px; margin: 11px 0; font-size: 14px; }
-  .axl, .axr { width: 66px; color: #5f6368; white-space: nowrap; }
-  .axl b, .axr b { color: #202124; }
-  .axr { text-align: right; }
-  .axb { flex: 1; height: 10px; background: #e8eaed; border-radius: 6px; overflow: hidden; }
+  .axb { height: 10px; background: #e8eaed; border-radius: 6px; overflow: hidden; margin-top: 7px; }
   .axb i { display: block; height: 100%; background: #673ab7; border-radius: 6px; }
+  .sc { margin: 14px 0; }
+  .sch { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .sch .pk { display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 8px; background: #673ab7; color: #fff; font-weight: 700; font-size: 14px; }
+  .sch b { flex: 1; font-size: 15px; }
+  .sch .pc { font-weight: 700; }
+  .scd { margin: 7px 0 0; font-size: 13.5px; color: #3c4043; }
+  .alt { margin-top: 6px; font-size: 12.5px; color: #80868b; }
+  .alt .pk2 { display: inline-block; min-width: 20px; padding: 0 4px; height: 19px; line-height: 19px; text-align: center; border-radius: 6px; background: #e8eaed; color: #5f6368; font-size: 11.5px; font-weight: 600; margin-right: 4px; }
+  .gl { display: grid; gap: 6px; margin: 8px 0 0; }
+  .gli { font-size: 13px; color: #80868b; padding: 7px 10px; border-radius: 10px; background: #faf8fd; line-height: 1.35; }
+  .gli b { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 6px; background: #e8eaed; color: #5f6368; font-size: 12px; margin-right: 4px; vertical-align: 1px; }
+  .gli span { font-weight: 600; color: #5f6368; }
+  .gli.on { color: #3c4043; background: #f1ebfb; }
+  .gli.on b { background: #673ab7; color: #fff; }
+  .gli.on span { color: #202124; }
   .about { background: #fff; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; font-size: 13.5px; color: #5f6368; box-shadow: 0 2px 14px rgba(60, 30, 120, .06); }
   .about b { color: #202124; }
   .about p { margin: 0; }
@@ -281,6 +294,17 @@ var MB = (function () {
     ENFJ: ['Наставник', 'Харизматичный и внимательный: вдохновляет людей и чувствует их потребности. Живёт ради общего дела.'],
     ENTJ: ['Командир', 'Амбициозный и стратегичный: берёт ответственность и ведёт к цели. Нетерпим к медлительности и некомпетентности.']
   };
+  // [название полюса, объяснение]
+  var POLE = {
+    E: ['Экстраверсия', 'Энергия от людей, разговоров и активности: легко знакомишься и заряжаешься в компании.'],
+    I: ['Интроверсия', 'Энергия восстанавливается в тишине и наедине: сначала думаешь, потом говоришь.'],
+    S: ['Сенсорика', 'Доверяешь фактам, опыту и деталям: ценишь конкретику и то, что можно проверить.'],
+    N: ['Интуиция', 'Мыслишь смыслами и возможностями: любишь идеи, связи и вопрос «а что если».'],
+    T: ['Логика', 'Решаешь по аргументам и пользе: умеешь быть прямым и не боишься спорить.'],
+    F: ['Чувства', 'Решаешь по сердцу и ценностям: чувствуешь людей и бережёшь отношения.'],
+    J: ['Планирование', 'План, порядок и закрытые задачи: спокойнее, когда всё определено.'],
+    P: ['Гибкость', 'Импровизация и свобода: легко меняешь планы и подстраиваешься по ходу.']
+  };
   // 'E текст' — пункт в сторону E; 'I текст' — в сторону I. Всё по шкале 1–5.
   var Q = (
     'E Мне легко заговорить с незнакомым человеком.;I После шумного дня мне нужно побыть одному.;S Я больше доверяю фактам, чем догадкам.;N Я часто думаю о будущем и возможностях.;T В споре я опираюсь на аргументы, а не на эмоции.;F Я легко чувствую настроение других людей.;J Я люблю заранее составлять план на день.;P Я легко меняю планы в последний момент.;' +
@@ -360,17 +384,32 @@ var MB = (function () {
     var m = TYPES[type] || ['', ''];
     var h = '<h2>Твой тип</h2>';
     h += '<div class="type">';
-    for (var i = 0; i < 4; i++) h += '<b>' + type[i] + '</b>';
+    for (var i = 0; i < 4; i++) {
+      var c = type[i];
+      h += '<div class="tl"><b>' + c + '</b><span>' + esc(POLE[c][0]) + '</span></div>';
+    }
     h += '</div>';
     h += '<p class="tname">' + esc(type) + ' · ' + esc(m[0]) + '</p>';
     h += '<p class="txt">' + esc(m[1]) + '</p>';
     h += '<h3>Шкалы</h3>';
     AX.forEach(function (ax) {
-      var p = s[ax.k];
-      h += '<div class="ax"><div class="axl"><b>' + ax.a + '</b> ' + p + '%</div>' +
-        '<div class="axb"><i style="width:' + Math.max(2, p) + '%"></i></div>' +
-        '<div class="axr">' + (100 - p) + '% <b>' + ax.b + '</b></div></div>';
+      var p = s[ax.k], win = p >= 50 ? ax.a : ax.b, lose = p >= 50 ? ax.b : ax.a;
+      var wp = p >= 50 ? p : 100 - p;
+      var W = POLE[win], L = POLE[lose];
+      h += '<div class="sc">' +
+        '<div class="sch"><span class="pk">' + win + '</span><b>' + esc(W[0]) + '</b><span class="pc">' + wp + '%</span></div>' +
+        '<div class="axb"><i style="width:' + Math.max(2, wp) + '%"></i></div>' +
+        '<p class="scd">' + esc(W[1]) + '</p>' +
+        '<div class="alt"><span class="pk2">' + lose + '</span>' + esc(L[0]) + ' — ' + (100 - wp) + '%</div>' +
+        '</div>';
     });
+    h += '<h3>Что означают буквы</h3><div class="gl">';
+    ['E', 'I', 'S', 'N', 'T', 'F', 'J', 'P'].forEach(function (c) {
+      var d = POLE[c][1];
+      var on = type.indexOf(c) >= 0;
+      h += '<div class="gli' + (on ? ' on' : '') + '"><b>' + c + '</b><span>' + esc(POLE[c][0]) + '</span> — ' + esc(d.charAt(0).toLowerCase() + d.slice(1)) + '</div>';
+    });
+    h += '</div>';
     h += '<p class="note">Тип — удобное упрощение, а не диагноз. Если шкала близка к 50%, ты на границе между полюсами: в разных ситуациях можешь вести себя по-разному.</p>';
     h += '<button type="button" class="next">Пройти ещё раз</button>';
     quizEl.style.display = 'none';
