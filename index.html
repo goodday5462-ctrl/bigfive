@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#5e35b1">
-<meta name="description" content="Тесты личности: Big Five (OCEAN) и 16 типов. Результат сразу на экране.">
+<meta name="description" content="Тесты личности: Big Five (OCEAN), 16 типов, DISC и выгорание. Результат сразу на экране.">
 <meta property="og:title" content="Тесты личности">
-<meta property="og:description" content="Big Five (OCEAN) и 16 типов. 5–10 минут, результат сразу на экране.">
+<meta property="og:description" content="Big Five, 16 типов, DISC и выгорание. Результат сразу на экране.">
 <meta property="og:type" content="website">
 <title>Тесты личности</title>
 <style>
@@ -88,8 +88,8 @@
       <p>Выбери тест. 5–10 минут, результат сразу на экране.</p>
     </div>
     <div class="about">
-      <p><b>Big Five (OCEAN)</b> — научная модель: пять независимых шкал, без типов, баллы 0–100. <b>16 типов</b> — типология в духе MBTI: четыре буквы и один из 16 портретов.</p>
-      <p>Оба теста — самоопросники. Отвечай первым, что пришло в голову: правильных ответов нет. Результат появится сразу на экране и никуда не отправляется.</p>
+      <p><b>Big Five (OCEAN)</b> — научная модель: пять независимых шкал, без типов, баллы 0–100. <b>16 типов</b> — типология в духе MBTI: четыре буквы и один из 16 портретов. <b>DISC</b> — про поведение в работе и общении, <b>выгорание</b> — про текущее состояние.</p>
+      <p>Все тесты — самоопросники. Отвечай первым, что пришло в голову: правильных ответов нет. Результат появится сразу на экране и никуда не отправляется.</p>
     </div>
     <div class="list">
       <a class="test" href="#/bigfive">
@@ -102,6 +102,18 @@
         <span class="tag">4 буквы · 48 вопросов · 5–7 мин</span>
         <h2>16 типов</h2>
         <p>Типология в духе MBTI: четыре пары противоположностей — E/I (откуда энергия), S/N (как собираешь информацию), T/F (как принимаешь решения), J/P (как организуешь жизнь). На выходе — код из четырёх букв, название типа и описание.</p>
+        <span class="go">Пройти →</span>
+      </a>
+      <a class="test" href="#/disc">
+        <span class="tag">4 шкалы · 32 вопроса · 4–6 мин</span>
+        <h2>DISC</h2>
+        <p>Модель поведения: доминирование, влияние, стабильность и аналитичность. На выходе — профиль из одной-двух букв и проценты по каждой шкале.</p>
+        <span class="go">Пройти →</span>
+      </a>
+      <a class="test" href="#/burnout">
+        <span class="tag">3 шкалы · 18 вопросов · 3–4 мин</span>
+        <h2>Выгорание</h2>
+        <p>Истощение, цинизм и профессиональная эффективность. Показывает, сколько у тебя ресурса, есть ли признаки выгорания и что с этим делать.</p>
         <span class="go">Пройти →</span>
       </a>
     </div>
@@ -130,6 +142,30 @@
     <div class="card" id="mb-quiz"></div>
     <div class="card" id="mb-result" style="display:none"></div>
     <div class="foot">16 типов · самоопросник, не диагноз</div>
+  </div>
+
+  <div id="disc" style="display:none">
+    <a class="back" href="#/">← Все тесты</a>
+    <div class="top"><h1>Тест DISC</h1><p>32 утверждения, 4–6 минут. Про поведение в работе и общении.</p></div>
+    <div class="about">
+      <p><b>Что измеряет.</b> DISC — популярная модель поведения. Четыре шкалы: D — доминирование (результат и контроль), I — влияние (люди и эмоции), S — стабильность (надёжность и спокойствие), C — аналитичность (точность и правила).</p>
+      <p>На выходе — профиль из одной-двух букв и проценты по каждой шкале. Это про поведение, а не про способности и не про «хорошесть».</p>
+    </div>
+    <div class="card" id="disc-quiz"></div>
+    <div class="card" id="disc-result" style="display:none"></div>
+    <div class="foot">DISC · самоопросник, не диагноз</div>
+  </div>
+
+  <div id="burnout" style="display:none">
+    <a class="back" href="#/">← Все тесты</a>
+    <div class="top"><h1>Тест на выгорание</h1><p>18 утверждений, 3–4 минуты. Про состояние за последние недели.</p></div>
+    <div class="about">
+      <p><b>Что измеряет.</b> Три шкалы: эмоциональное истощение (хватает ли сил), цинизм (интерес к делу и людям) и профессиональная эффективность (ощущение смысла и результата).</p>
+      <p>Отвечай про последние 2–4 недели. В конце — общий индекс, уровни по шкалам и короткие рекомендации. Это не медицинский диагноз.</p>
+    </div>
+    <div class="card" id="burn-quiz"></div>
+    <div class="card" id="burn-result" style="display:none"></div>
+    <div class="foot">Выгорание · самоопросник, не диагноз</div>
   </div>
 </div>
 <noscript><p style="text-align:center">Для прохождения теста включи JavaScript.</p></noscript>
@@ -475,20 +511,232 @@ var MB = (function () {
   return { start: start, active: active };
 })();
 
-var VIEWS = ['hub', 'bigfive', 'mbti'];
+function interleave(Q, letters) {
+  var out = [], n = 0;
+  letters.forEach(function (c) {
+    var cnt = Q.filter(function (x) { return x[0] === c; }).length;
+    if (cnt > n) n = cnt;
+  });
+  for (var r = 0; r < n; r++) {
+    for (var j = 0; j < letters.length; j++) {
+      var c = letters[(j + r) % letters.length];
+      var s = Q.filter(function (x) { return x[0] === c; })[r];
+      if (s) out.push({ k: c, r: s[1] === '-', q: s.slice(3) });
+    }
+  }
+  return out;
+}
+
+function scaleScores(items, answers, keys) {
+  var sum = {}, n = {};
+  items.forEach(function (it, i) {
+    sum[it.k] = (sum[it.k] || 0) + (it.r ? 6 - answers[i] : answers[i]);
+    n[it.k] = (n[it.k] || 0) + 1;
+  });
+  var out = {};
+  keys.forEach(function (k) { out[k] = Math.round((sum[k] / n[k] - 1) / 4 * 100); });
+  return out;
+}
+
+function makeTest(opt) {
+  var items = opt.items, per = opt.per, key = opt.key;
+  var answers = items.map(function () { return 0; });
+  var pages = Math.ceil(items.length / per), page = 0;
+  var quizEl = document.getElementById(opt.quiz), resEl = document.getElementById(opt.res);
+
+  function load() {
+    try {
+      var st = JSON.parse(localStorage.getItem(key) || 'null');
+      if (st && st.a && st.a.length === items.length) {
+        answers = st.a.map(function (v) { return (v >= 1 && v <= 5) ? v : 0; });
+        page = (st.p >= 0 && st.p < pages) ? st.p : 0;
+        return;
+      }
+    } catch (e) {}
+    answers = items.map(function () { return 0; });
+    page = 0;
+  }
+  function save() {
+    try { localStorage.setItem(key, JSON.stringify({ a: answers, p: page })); } catch (e) {}
+  }
+  function clear() {
+    try { localStorage.removeItem(key); } catch (e) {}
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function done(a, b) { for (var i = a; i < b; i++) if (!answers[i]) return false; return true; }
+
+  function render() {
+    var start = page * per, end = Math.min(start + per, items.length), h = '';
+    h += '<div class="meta"><span>Часть ' + (page + 1) + ' из ' + pages + '</span><span>' + (start + 1) + '–' + end + ' из ' + items.length + '</span></div>';
+    h += '<div class="prog"><i style="width:' + Math.round(start / items.length * 100) + '%"></i></div>';
+    h += '<div class="legend"><b>1</b> — совершенно не согласен, <b>5</b> — полностью согласен</div>';
+    for (var i = start; i < end; i++) {
+      h += '<div class="q"><div class="qt">' + (i + 1) + '. ' + esc(items[i].q) + '</div><div class="opts">';
+      for (var v = 1; v <= 5; v++) h += '<button type="button" class="opt' + (answers[i] === v ? ' on' : '') + '" data-i="' + i + '" data-v="' + v + '">' + v + '</button>';
+      h += '</div></div>';
+    }
+    h += '<button type="button" class="next"' + (done(start, end) ? '' : ' disabled') + '>' + (page === pages - 1 ? 'Показать результат' : 'Далее') + '</button>';
+    quizEl.innerHTML = h;
+    window.scrollTo(0, 0);
+  }
+
+  quizEl.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.opt') : null;
+    if (b) {
+      var i = +b.getAttribute('data-i'), v = +b.getAttribute('data-v');
+      answers[i] = v;
+      save();
+      var box = b.parentNode;
+      for (var k = 0; k < box.children.length; k++) box.children[k].className = 'opt' + (box.children[k] === b ? ' on' : '');
+      var start = page * per, end = Math.min(start + per, items.length);
+      quizEl.querySelector('.next').disabled = !done(start, end);
+    } else if (e.target.closest && e.target.closest('.next')) {
+      if (page < pages - 1) { page++; save(); render(); } else { result(); }
+    }
+  });
+
+  function result() {
+    clear();
+    resEl.innerHTML = opt.show(answers, esc) + '<button type="button" class="next">Пройти ещё раз</button>';
+    quizEl.style.display = 'none';
+    resEl.style.display = 'block';
+    resEl.querySelector('.next').onclick = start;
+    window.scrollTo(0, 0);
+  }
+
+  function start() {
+    load();
+    resEl.style.display = 'none';
+    resEl.innerHTML = '';
+    quizEl.style.display = 'block';
+    render();
+  }
+
+  function active() { return resEl.style.display === 'none' && answers.some(function (v) { return v > 0; }); }
+
+  return { start: start, active: active };
+}
+
+var DISC = (function () {
+  var NAMES = { D: 'Доминирование', I: 'Влияние', S: 'Стабильность', C: 'Аналитичность' };
+  var DESC = {
+    D: 'Ориентирован на результат: берёт ответственность, решает быстро, не боится давления.',
+    I: 'Ориентирован на людей: легко заводит связи, убеждает и заряжает.',
+    S: 'Ориентирован на надёжность: спокоен, терпелив, поддерживает команду.',
+    C: 'Ориентирован на качество: проверяет детали, любит правила и системность.'
+  };
+  var Q = (
+    'D+ Мне нравится брать ситуацию под контроль.;D+ Я быстро принимаю решения.;D+ Я люблю соревноваться и побеждать.;D+ Мне важно добиваться результата, даже если это неудобно другим.;D- Я предпочитаю, чтобы решения принимал кто-то другой.;D- Мне сложно настаивать на своём.;D- Я избегаю споров и конфликтов.;D- Я редко беру на себя ответственность за группу.;' +
+    'I+ Я легко завожу новые знакомства.;I+ Мне нравится убеждать людей и продавать идеи.;I+ Я заражаю окружающих энтузиазмом.;I+ Я люблю быть в центре внимания.;I- Я предпочитаю молчать в компании.;I- Мне трудно поддерживать разговор с незнакомыми людьми.;I- Я редко показываю эмоции на людях.;I- Большие компании меня утомляют.;' +
+    'S+ Я спокойно реагирую на стресс.;S+ Мне важно, чтобы в коллективе были мир и согласие.;S+ Я готов помочь другим, даже в ущерб своим задачам.;S+ Я предпочитаю стабильность и предсказуемость.;S- Мне быстро надоедает рутина.;S- Я легко меняю работу, если стало скучно.;S- Мне трудно долго заниматься одним и тем же делом.;S- Я люблю резкие перемены и новизну.;' +
+    'C+ Я тщательно проверяю детали перед сдачей работы.;C+ Я предпочитаю действовать по правилам и инструкциям.;C+ Мне важно, чтобы всё было сделано качественно.;C+ Я люблю анализировать данные и факты.;C- Я часто делаю наспех и надеюсь на удачу.;C- Мне скучно вникать в детали.;C- Я редко следую инструкциям, если считаю их глупыми.;C- Я предпочитаю импровизировать, а не готовиться заранее.'
+  ).split(';');
+  var items = interleave(Q, ['D', 'I', 'S', 'C']);
+
+  return makeTest({
+    key: 'bigfive.disc.v1', quiz: 'disc-quiz', res: 'disc-result', per: 8, items: items,
+    show: function (a, esc) {
+      var s = scaleScores(items, a, ['D', 'I', 'S', 'C']);
+      var ord = ['D', 'I', 'S', 'C'].sort(function (x, y) { return s[y] - s[x]; });
+      var top = ord[0], second = ord[1];
+      var code = s[top] - s[second] < 8 ? top + second : top;
+      var h = '<h2>Твой профиль DISC</h2>';
+      h += '<div class="type">';
+      code.split('').forEach(function (c) {
+        h += '<div class="tl"><b>' + c + '</b><span>' + esc(NAMES[c]) + '</span></div>';
+      });
+      h += '</div>';
+      h += '<p class="tname">' + esc(code.split('').map(function (c) { return NAMES[c]; }).join(' + ')) + '</p>';
+      h += '<p class="txt">' + esc(DESC[top]) + (code.length > 1 ? ' Вторая шкала — ' + esc(NAMES[second]) + ': ' + esc(DESC[second].charAt(0).toLowerCase() + DESC[second].slice(1)) : '') + '</p>';
+      h += '<h3>Шкалы</h3>';
+      ['D', 'I', 'S', 'C'].forEach(function (c) {
+        h += '<div class="sc">' +
+          '<div class="sch"><span class="pk">' + c + '</span><b>' + esc(NAMES[c]) + '</b><span class="pc">' + s[c] + '%</span></div>' +
+          '<div class="axb"><i style="width:' + Math.max(2, s[c]) + '%"></i></div>' +
+          '<p class="scd">' + esc(DESC[c]) + '</p>' +
+          '</div>';
+      });
+      h += '<p class="note">DISC описывает поведение, а не интеллект и не «хорошесть». В разных ситуациях профиль может меняться.</p>';
+      return h;
+    }
+  });
+})();
+
+var BURN = (function () {
+  var BAND = ['низкий', 'умеренный', 'высокий'];
+  var COL = ['#188038', '#e8710a', '#d93025'];
+  var OVER = [
+    'Похоже, выгорания нет: силы, интерес и смысл на месте. Главное — не забывать отдыхать.',
+    'Есть признаки усталости. Хороший момент, чтобы сбавить темп и вернуть в день что-то для себя.',
+    'Картина похожа на выгорание. Это не лень и не слабость: стоит снизить нагрузку и обратиться к специалисту.'
+  ];
+  var ADV = {
+    E: [
+      'Сил хватает: ты восстанавливаешься и не живёшь на пределе.',
+      'Усталость накапливается: проверь сон, перерывы и объём задач.',
+      'Истощение сильное: без отдыха и снижения нагрузки станет хуже. Это не лень.'
+    ],
+    C: [
+      'Интерес и включённость сохраняются: тебе не всё равно.',
+      'Появляется равнодушие и раздражение — повод пересмотреть условия и границы.',
+      'Цинизм и отстранённость — частый спутник выгорания. Важно вернуть смысл и поддержку.'
+    ],
+    P: [
+      'Кажется, что делаешь меньше и хуже. Это про ресурс, а не про способности.',
+      'Эффективность проседает местами: помогают структура и маленькие победы.',
+      'Ты видишь смысл и результат — это главная защита от выгорания.'
+    ]
+  };
+  var Q = (
+    'E+ К концу дня я чувствую себя полностью вымотанным.;E+ Утром мне трудно заставить себя начать дела.;E+ Я чувствую усталость, даже если хорошо выспался.;E+ Мысль о работе или учёбе вызывает у меня тяжесть.;E+ Мне не хватает сил на то, что раньше давалось легко.;E+ Я чувствую себя эмоционально опустошённым.;' +
+    'C+ Я стал относиться к работе или учёбе более равнодушно, чем раньше.;C+ Меня раздражают люди, с которыми приходится иметь дело.;C+ Я сомневаюсь, что моя работа или учёба кому-то реально нужны.;C+ Я замечаю, что отстраняюсь от коллег или однокурсников.;C+ Мне всё сложнее сопереживать чужим проблемам.;C+ Я часто думаю: «зачем всё это».;' +
+    'P+ Я справляюсь с задачами не хуже, чем раньше.;P+ Мне удаётся решать сложные задачи.;P+ Я вижу смысл в том, что делаю.;P+ Я чувствую, что развиваюсь в своём деле.;P+ После отдыха я возвращаюсь в форму.;P+ Я горжусь результатами своей работы или учёбы.'
+  ).split(';');
+  var items = interleave(Q, ['E', 'C', 'P']);
+
+  return makeTest({
+    key: 'bigfive.burnout.v1', quiz: 'burn-quiz', res: 'burn-result', per: 9, items: items,
+    show: function (a, esc) {
+      var s = scaleScores(items, a, ['E', 'C', 'P']);
+      var idx = Math.round((s.E + s.C + (100 - s.P)) / 3);
+      var b = idx < 35 ? 0 : idx >= 65 ? 2 : 1;
+      var h = '<h2>Выгорание</h2>';
+      h += '<div class="sc">' +
+        '<div class="sch"><b>Общий индекс</b><span class="pc">' + idx + ' / 100</span></div>' +
+        '<div class="axb"><i style="width:' + Math.max(2, idx) + '%;background:' + COL[b] + '"></i></div>' +
+        '<p class="scd">' + esc(OVER[b]) + '</p>' +
+        '</div>';
+      h += '<h3>Шкалы</h3>';
+      [['E', 'Истощение', 0], ['C', 'Цинизм', 0], ['P', 'Эффективность', 1]].forEach(function (row) {
+        var k = row[0], v = s[k], lv = v < 35 ? 0 : v >= 65 ? 2 : 1;
+        var col = row[2] ? (lv === 2 ? '#188038' : lv === 0 ? '#d93025' : '#e8710a') : (lv === 2 ? '#d93025' : lv === 0 ? '#188038' : '#e8710a');
+        h += '<div class="sc">' +
+          '<div class="sch"><span class="pk">' + k + '</span><b>' + row[1] + '</b><span class="pc">' + v + '% · ' + BAND[lv] + '</span></div>' +
+          '<div class="axb"><i style="width:' + Math.max(2, v) + '%;background:' + col + '"></i></div>' +
+          '<p class="scd">' + esc(ADV[k][lv]) + '</p>' +
+          '</div>';
+      });
+      h += '<p class="note">Это не медицинский диагноз. Если тяжело больше двух недель — поговори с психологом или врачом.</p>';
+      return h;
+    }
+  });
+})();
+
+var VIEWS = ['hub', 'bigfive', 'mbti', 'disc', 'burnout'];
 var TITLES = {
   hub: 'Тесты личности',
   bigfive: 'Тест личности Big Five (OCEAN)',
-  mbti: 'Тест «16 типов»'
+  mbti: 'Тест «16 типов»',
+  disc: 'Тест DISC',
+  burnout: 'Тест на выгорание'
 };
-
+var TESTS = { bigfive: BF, mbti: MB, disc: DISC, burnout: BURN };
 var cur = null;
 
 function show(view) {
   VIEWS.forEach(function (v) { document.getElementById(v).style.display = v === view ? 'block' : 'none'; });
   document.title = TITLES[view];
-  if (view === 'bigfive') BF.start();
-  else if (view === 'mbti') MB.start();
+  if (TESTS[view]) TESTS[view].start();
   cur = view;
   window.scrollTo(0, 0);
 }
@@ -497,12 +745,10 @@ function route() {
   var h = (location.hash || '').replace(/^#\/?/, '');
   var view = TITLES[h] ? h : 'hub';
   if (view === cur) return;
-  if (cur === 'bigfive' || cur === 'mbti') {
-    var mod = cur === 'bigfive' ? BF : MB;
-    if (mod.active() && !window.confirm('Выйти из теста? Ответы сохранятся — сможешь продолжить с того же места.')) {
-      try { history.replaceState(null, '', '#/' + cur); } catch (e) { location.hash = '#/' + cur; }
-      return;
-    }
+  var mod = TESTS[cur];
+  if (mod && mod.active() && !window.confirm('Выйти из теста? Ответы сохранятся — сможешь продолжить с того же места.')) {
+    try { history.replaceState(null, '', '#/' + cur); } catch (e) { location.hash = '#/' + cur; }
+    return;
   }
   show(view);
 }
