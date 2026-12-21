@@ -4,185 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#5e35b1">
-<meta name="description" content="Тест личности Big Five (OCEAN): 60 утверждений, 7–10 минут. Результат сразу на экране.">
-<meta property="og:title" content="Тест личности Big Five (OCEAN)">
-<meta property="og:description" content="60 утверждений, 7–10 минут. Узнай свой профиль по пяти шкалам.">
-<meta property="og:type" content="website">
-<title>Тест личности Big Five (OCEAN)</title>
+<title>Тесты личности</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; background: #f2eefb; color: #202124; font: 16px/1.45 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
   .wrap { max-width: 680px; margin: 0 auto; padding: 14px; }
-  .top { background: linear-gradient(135deg, #5e35b1, #8e5bd6); color: #fff; padding: 20px 18px; border-radius: 18px; margin-bottom: 12px; }
-  .top h1 { margin: 0; font-size: 21px; line-height: 1.25; }
+  .top { background: linear-gradient(135deg, #5e35b1, #8e5bd6); color: #fff; padding: 22px 18px; border-radius: 18px; margin-bottom: 12px; }
+  .top h1 { margin: 0; font-size: 23px; line-height: 1.2; }
   .top p { margin: 6px 0 0; font-size: 13px; opacity: .88; }
-  .card { background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 2px 14px rgba(60, 30, 120, .08); }
-  .meta { display: flex; justify-content: space-between; font-size: 13px; color: #5f6368; margin-bottom: 8px; }
-  .prog { height: 6px; background: #e9e3f5; border-radius: 4px; overflow: hidden; margin-bottom: 12px; }
-  .prog i { display: block; height: 100%; background: #673ab7; border-radius: 4px; transition: width .25s; }
-  .legend { font-size: 13px; color: #5f6368; background: #f6f3fc; border-radius: 10px; padding: 8px 10px; margin-bottom: 4px; }
-  .legend b { color: #673ab7; }
-  .q { padding: 13px 0 12px; border-bottom: 1px solid #f0edf7; }
-  .q:last-of-type { border-bottom: 0; }
-  .qt { font-size: 15px; margin-bottom: 9px; }
-  .opts { display: flex; gap: 8px; }
-  .opt { flex: 1; height: 42px; border: 1.5px solid #d9d2ec; background: #fff; border-radius: 10px; font: 600 15px inherit; color: #5f6368; cursor: pointer; }
-  .opt.on { background: #673ab7; border-color: #673ab7; color: #fff; }
-  .next { width: 100%; height: 50px; margin-top: 14px; border: 0; border-radius: 12px; background: #673ab7; color: #fff; font: 600 16px inherit; cursor: pointer; }
-  .next:disabled { opacity: .4; cursor: default; }
-  .sub { color: #5f6368; font-size: 14px; margin: 4px 0 14px; }
-  h2 { margin: 0 0 4px; font-size: 21px; }
-  h3 { margin: 20px 0 8px; font-size: 17px; }
-  .row { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; margin: 12px 0; }
-  .rn { font-weight: 600; font-size: 14px; }
-  .rs { text-align: right; white-space: nowrap; font-size: 14px; }
-  .rs small { color: #5f6368; }
-  .rb { grid-column: 1 / -1; height: 10px; background: #e8eaed; border-radius: 6px; overflow: hidden; }
-  .rb i { display: block; height: 100%; border-radius: 6px; }
-  .txt { margin: 0 0 12px; font-size: 14px; color: #3c4043; }
-  .note { color: #80868b; font-size: 12px; margin: 16px 0 0; }
-  .foot { text-align: center; color: #9aa0a6; font-size: 12px; margin: 14px 0 6px; }
+  .list { display: grid; gap: 12px; }
+  a.test { display: block; background: #fff; border-radius: 18px; padding: 18px; text-decoration: none; color: inherit; box-shadow: 0 2px 14px rgba(60, 30, 120, .08); transition: transform .12s; }
+  a.test:active { transform: scale(.99); }
+  .tag { display: inline-block; font-size: 12px; color: #5e35b1; background: #f1ebfb; border-radius: 999px; padding: 4px 10px; margin-bottom: 9px; }
+  a.test h2 { margin: 0 0 6px; font-size: 19px; }
+  a.test p { margin: 0 0 10px; font-size: 14px; color: #5f6368; }
+  .go { font-weight: 600; color: #673ab7; font-size: 14px; }
+  .foot { text-align: center; color: #9aa0a6; font-size: 12px; margin: 16px 0 6px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><h1 id="title"></h1><p id="desc"></p></div>
-  <div class="card" id="quiz"></div>
-  <div class="card" id="result" style="display:none"></div>
-  <div class="foot">Big Five (OCEAN) · самоопросник, не диагноз</div>
+  <div class="top">
+    <h1>Тесты личности</h1>
+    <p>Выбери тест. 5–10 минут, результат сразу на экране.</p>
+  </div>
+  <div class="list">
+    <a class="test" href="bigfive.html">
+      <span class="tag">5 шкал · 60 вопросов · 7–10 мин</span>
+      <h2>Big Five (OCEAN)</h2>
+      <p>Открытость, добросовестность, экстраверсия, доброжелательность, нейротизм. На выходе — профиль с баллами 0–100.</p>
+      <span class="go">Пройти →</span>
+    </a>
+    <a class="test" href="mbti.html">
+      <span class="tag">4 буквы · 48 вопросов · 5–7 мин</span>
+      <h2>16 типов</h2>
+      <p>Четыре шкалы: E/I, S/N, T/F, J/P. На выходе — тип вроде INFJ или ENTP и описание.</p>
+      <span class="go">Пройти →</span>
+    </a>
+  </div>
+  <div class="foot">Не диагностика. Результаты — для саморефлексии.</div>
 </div>
-<noscript><p style="text-align:center">Для прохождения теста включи JavaScript.</p></noscript>
-<script>
-var CFG = {
-  title: 'Тест личности Big Five (OCEAN)',
-  desc: '60 утверждений, 7–10 минут. Отвечай честно и не думай долго.'
-};
-var BAND = ['низкий', 'средний', 'высокий'];
-// [название, низкий, средний, высокий]
-var T = {
-  O: ['Открытость опыту', 'Ты предпочитаешь привычное и проверенное: рутина не пугает, а новизна утомляет.', 'Ты открыт новому, но без фанатизма: пробуешь необычное, когда есть надёжная опора.', 'Любопытство тебя ведёт: новые идеи и нестандартные задачи — твоя среда.'],
-  C: ['Добросовестность', 'Ты гибкий и спонтанный: планы меняются на ходу, а жёсткие рамки раздражают.', 'Ты умеешь и планировать, и подстраиваться: дела в целом под контролем.', 'Ты надёжный: планы, сроки, порядок. На тебя можно положиться.'],
-  E: ['Экстраверсия', 'Тебе комфортнее в тишине и узком кругу: общение требует энергии, а не даёт её.', 'Ты амбиверт: заряжаешься и от людей, и от уединения.', 'Люди — твой источник энергии: компании, разговоры, внимание.'],
-  A: ['Доброжелательность', 'Ты прямой и независимый: говоришь как есть и не боишься конфликта.', 'Ты умеешь быть и мягким, и твёрдым: идёшь навстречу, но границы держишь.', 'Ты ориентирован на людей: эмпатия, готовность помочь, стремление к миру.'],
-  N: ['Нейротизм', 'Ты эмоционально устойчив: стресс и критика не выбивают тебя из колеи.', 'Ты реагируешь на стресс как большинство: иногда тревожишься, но возвращаешься в равновесие.', 'Ты чувствителен к стрессу: переживания и самокритика занимают много места.']
-};
-// 'O+ текст' — прямой пункт, 'O- текст' — обратный (считается как 6 − ответ)
-var Q = (
-  'O+ Мне нравится пробовать новые занятия и идеи.;O+ Я часто задумываюсь о смысле вещей и абстрактных понятиях.;O+ Мне быстро надоедает рутина.;' +
-  'O+ Я люблю искусство, музыку или книги, которые заставляют задуматься.;O+ Мне интересно обсуждать теории и необычные гипотезы.;O- Я предпочитаю проверенные, привычные способы делать вещи.;' +
-  'O- Мне сложно представить себя в новой, незнакомой обстановке.;O- Я редко мечтаю и фантазирую.;O+ Меня привлекают нестандартные решения, даже если они рискованны.;' +
-  'O+ Мне нравится изучать культуры и взгляды, непохожие на мои.;O- Я не люблю перемены и стараюсь их избегать.;O+ Я получаю удовольствие от сложных задач, где нужно воображение.;' +
-  'C+ Я довожу начатое до конца, даже если стало скучно.;C+ Я планирую свои дела заранее.;C+ Мои вещи и документы обычно в порядке.;' +
-  'C+ Я прихожу вовремя на встречи и работу.;C+ Я ставлю цели и последовательно к ним иду.;C- Я часто откладываю дела на последний момент.;' +
-  'C- Мне трудно заставить себя поддерживать порядок.;C- Я часто меняю планы в последний момент.;C+ Я тщательно проверяю детали, прежде чем сдать работу.;' +
-  'C- Мне сложно долго сосредотачиваться на одной задаче.;C+ Я выполняю обещания, даже если это неудобно.;C+ Я предпочитаю действовать по чёткому плану, а не импровизировать.;' +
-  'E+ Я легко завожу разговор с незнакомыми людьми.;E+ Мне нравится быть в центре внимания.;E+ Общение с большой компанией заряжает меня энергией.;' +
-  'E+ Я часто первым начинаю беседу.;E+ Мне нравится работа, где много взаимодействия с людьми.;E- После шумной вечеринки мне нужно время побыть одному.;' +
-  'E- Я предпочитаю тихие занятия в одиночестве.;E- Мне неловко выступать перед большой аудиторией.;E- Я редко делюсь своими мыслями с окружающими.;' +
-  'E+ Я люблю активные мероприятия и вечеринки.;E- В новой компании я обычно держусь в стороне и наблюдаю.;E+ Мне легко поддерживать разговор на любую тему.;' +
-  'A+ Я стараюсь понять точку зрения другого человека.;A+ Мне легко поставить себя на место другого.;A+ Я готов помочь, даже если мне это невыгодно.;' +
-  'A+ Я редко спорю и стараюсь избегать конфликтов.;A+ Люди часто делятся со мной своими проблемами.;A- Я могу быть резким, если кто-то меня раздражает.;' +
-  'A- Мне трудно доверять людям.;A- В споре для меня важнее победа, чем сохранение отношений.;A- Я склонен подозревать у других скрытые мотивы.;' +
-  'A+ Я искренне радуюсь успехам других людей.;A+ Мне важно, чтобы окружающие чувствовали себя комфортно.;A+ Я легко прощаю обиды.;' +
-  'N+ Я часто тревожусь о том, что может случиться.;N+ Меня легко вывести из себя.;N+ Я часто чувствую себя подавленным или унылым.;' +
-  'N+ Я сильно переживаю из-за мелочей.;N+ Мне трудно успокоиться, когда я расстроен.;N- Я редко чувствую напряжение и стресс.;' +
-  'N- Я обычно сохраняю спокойствие в сложных ситуациях.;N- Меня сложно задеть или обидеть.;N- Я быстро восстанавливаюсь после неудач.;' +
-  'N+ Я часто сомневаюсь в себе.;N+ У меня бывают резкие перепады настроения.;N- Я чувствую себя уверенно в большинстве ситуаций.'
-).split(';');
-
-function order() {
-  var base = 'OCEAN', out = [];
-  for (var r = 0; r < 12; r++) {
-    for (var j = 0; j < 5; j++) {
-      var t = base[(j + r) % 5];
-      var s = Q.filter(function (x) { return x[0] === t; })[r];
-      out.push({ t: s[0], r: s[1] === '-', q: s.slice(3) });
-    }
-  }
-  return out;
-}
-
-var D = { title: CFG.title, desc: CFG.desc, band: BAND, T: T, items: order() };
-var items = D.items, answers = items.map(function () { return 0; });
-var PER = 15, page = 0, PAGES = Math.ceil(items.length / PER);
-var quizEl = document.getElementById('quiz'), resEl = document.getElementById('result');
-document.getElementById('title').textContent = D.title;
-document.getElementById('desc').textContent = D.desc;
-
-function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-function band(v) { return v < 35 ? 0 : v >= 65 ? 2 : 1; }
-function done(a, b) { for (var i = a; i < b; i++) if (!answers[i]) return false; return true; }
-
-function render() {
-  var start = page * PER, end = Math.min(start + PER, items.length), h = '';
-  h += '<div class="meta"><span>Часть ' + (page + 1) + ' из ' + PAGES + '</span><span>' + (start + 1) + '–' + end + ' из ' + items.length + '</span></div>';
-  h += '<div class="prog"><i style="width:' + Math.round(start / items.length * 100) + '%"></i></div>';
-  h += '<div class="legend"><b>1</b> — совершенно не согласен, <b>5</b> — полностью согласен</div>';
-  for (var i = start; i < end; i++) {
-    h += '<div class="q"><div class="qt">' + (i + 1) + '. ' + esc(items[i].q) + '</div><div class="opts">';
-    for (var v = 1; v <= 5; v++) h += '<button type="button" class="opt' + (answers[i] === v ? ' on' : '') + '" data-i="' + i + '" data-v="' + v + '">' + v + '</button>';
-    h += '</div></div>';
-  }
-  h += '<button type="button" class="next" id="next"' + (done(start, end) ? '' : ' disabled') + '>' + (page === PAGES - 1 ? 'Показать результат' : 'Далее') + '</button>';
-  quizEl.innerHTML = h;
-  window.scrollTo(0, 0);
-}
-
-quizEl.addEventListener('click', function (e) {
-  var b = e.target.closest ? e.target.closest('.opt') : null;
-  if (b) {
-    var i = +b.getAttribute('data-i'), v = +b.getAttribute('data-v');
-    answers[i] = v;
-    var box = b.parentNode;
-    for (var k = 0; k < box.children.length; k++) box.children[k].className = 'opt' + (box.children[k] === b ? ' on' : '');
-    var start = page * PER, end = Math.min(start + PER, items.length);
-    document.getElementById('next').disabled = !done(start, end);
-  } else if (e.target.id === 'next') {
-    if (page < PAGES - 1) { page++; render(); } else { showResult(); }
-  }
-});
-
-function score() {
-  var sum = {}, n = {};
-  items.forEach(function (it, i) {
-    var v = answers[i];
-    sum[it.t] = (sum[it.t] || 0) + (it.r ? 6 - v : v);
-    n[it.t] = (n[it.t] || 0) + 1;
-  });
-  var s = {};
-  Object.keys(D.T).forEach(function (t) { s[t] = Math.round((sum[t] / n[t] - 1) / 4 * 100); });
-  return s;
-}
-
-function showResult() {
-  var s = score(), h = '<h2>Твой профиль Big Five</h2><p class="sub">Пять шкал, каждая от 0 до 100. Это не оценка, а положение на шкале.</p>';
-  Object.keys(D.T).forEach(function (t) {
-    var v = s[t], b = band(v), m = D.T[t];
-    var color = b === 2 ? '#1a73e8' : b === 0 ? '#d93025' : '#5f6368';
-    h += '<div class="row"><div class="rn">' + esc(m[0]) + '</div><div class="rs"><b>' + v + '</b> <small>' + D.band[b] + '</small></div>' +
-      '<div class="rb"><i style="width:' + Math.max(3, v) + '%;background:' + color + '"></i></div></div>';
-  });
-  h += '<h3>Что это значит</h3>';
-  Object.keys(D.T).forEach(function (t) {
-    var v = s[t], b = band(v), m = D.T[t];
-    h += '<p class="txt"><b>' + esc(m[0]) + ' — ' + v + ' (' + D.band[b] + ')</b><br>' + esc(m[b + 1]) + '</p>';
-  });
-  h += '<p class="note">Это самоотчёт, а не диагноз. Баллы зависят от настроения и контекста.</p>';
-  h += '<button type="button" class="next" id="again">Пройти ещё раз</button>';
-  quizEl.style.display = 'none';
-  resEl.style.display = 'block';
-  resEl.innerHTML = h;
-  window.scrollTo(0, 0);
-  document.getElementById('again').onclick = function () {
-    answers = items.map(function () { return 0; });
-    page = 0;
-    resEl.style.display = 'none';
-    quizEl.style.display = 'block';
-    render();
-  };
-}
-
-render();
-</script>
 </body>
 </html>
