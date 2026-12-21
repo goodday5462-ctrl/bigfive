@@ -183,6 +183,26 @@ var BF = (function () {
   var items = order(), answers = items.map(function () { return 0; });
   var PER = 15, page = 0, PAGES = Math.ceil(items.length / PER);
   var quizEl = document.getElementById('bf-quiz'), resEl = document.getElementById('bf-result');
+  var KEY = 'bigfive.bf.v1';
+
+  function load() {
+    try {
+      var st = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (st && st.a && st.a.length === items.length) {
+        answers = st.a.map(function (v) { return (v >= 1 && v <= 5) ? v : 0; });
+        page = (st.p >= 0 && st.p < PAGES) ? st.p : 0;
+        return;
+      }
+    } catch (e) {}
+    answers = items.map(function () { return 0; });
+    page = 0;
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ a: answers, p: page })); } catch (e) {}
+  }
+  function clear() {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function band(v) { return v < 35 ? 0 : v >= 65 ? 2 : 1; }
@@ -208,12 +228,13 @@ var BF = (function () {
     if (b) {
       var i = +b.getAttribute('data-i'), v = +b.getAttribute('data-v');
       answers[i] = v;
+      save();
       var box = b.parentNode;
       for (var k = 0; k < box.children.length; k++) box.children[k].className = 'opt' + (box.children[k] === b ? ' on' : '');
       var start = page * PER, end = Math.min(start + PER, items.length);
       quizEl.querySelector('.next').disabled = !done(start, end);
     } else if (e.target.closest && e.target.closest('.next')) {
-      if (page < PAGES - 1) { page++; render(); } else { showResult(); }
+      if (page < PAGES - 1) { page++; save(); render(); } else { showResult(); }
     }
   });
 
@@ -230,6 +251,7 @@ var BF = (function () {
   }
 
   function showResult() {
+    clear();
     var s = score(), h = '<h2>Твой профиль Big Five</h2><p class="sub">Пять шкал, каждая от 0 до 100. Это не оценка, а положение на шкале.</p>';
     Object.keys(T).forEach(function (t) {
       var v = s[t], b = band(v), m = T[t];
@@ -248,25 +270,22 @@ var BF = (function () {
     resEl.style.display = 'block';
     resEl.innerHTML = h;
     window.scrollTo(0, 0);
-    resEl.querySelector('.next').onclick = function () {
-      answers = items.map(function () { return 0; });
-      page = 0;
-      resEl.style.display = 'none';
-      quizEl.style.display = 'block';
-      render();
-    };
+    resEl.querySelector('.next').onclick = start;
   }
 
   function start() {
-    answers = items.map(function () { return 0; });
-    page = 0;
+    load();
     resEl.style.display = 'none';
     resEl.innerHTML = '';
     quizEl.style.display = 'block';
     render();
   }
 
-  return { start: start };
+  function active() {
+    return resEl.style.display === 'none' && answers.some(function (v) { return v > 0; });
+  }
+
+  return { start: start, active: active };
 })();
 
 var MB = (function () {
@@ -331,6 +350,26 @@ var MB = (function () {
   var items = order(), answers = items.map(function () { return 0; });
   var PER = 12, page = 0, PAGES = Math.ceil(items.length / PER);
   var quizEl = document.getElementById('mb-quiz'), resEl = document.getElementById('mb-result');
+  var KEY = 'bigfive.mb.v1';
+
+  function load() {
+    try {
+      var st = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (st && st.a && st.a.length === items.length) {
+        answers = st.a.map(function (v) { return (v >= 1 && v <= 5) ? v : 0; });
+        page = (st.p >= 0 && st.p < PAGES) ? st.p : 0;
+        return;
+      }
+    } catch (e) {}
+    answers = items.map(function () { return 0; });
+    page = 0;
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ a: answers, p: page })); } catch (e) {}
+  }
+  function clear() {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function done(a, b) { for (var i = a; i < b; i++) if (!answers[i]) return false; return true; }
@@ -355,12 +394,13 @@ var MB = (function () {
     if (b) {
       var i = +b.getAttribute('data-i'), v = +b.getAttribute('data-v');
       answers[i] = v;
+      save();
       var box = b.parentNode;
       for (var k = 0; k < box.children.length; k++) box.children[k].className = 'opt' + (box.children[k] === b ? ' on' : '');
       var start = page * PER, end = Math.min(start + PER, items.length);
       quizEl.querySelector('.next').disabled = !done(start, end);
     } else if (e.target.closest && e.target.closest('.next')) {
-      if (page < PAGES - 1) { page++; render(); } else { showResult(); }
+      if (page < PAGES - 1) { page++; save(); render(); } else { showResult(); }
     }
   });
 
@@ -379,6 +419,7 @@ var MB = (function () {
   }
 
   function showResult() {
+    clear();
     var s = score();
     var type = AX.map(function (ax) { return s[ax.k] >= 50 ? ax.a : ax.b; }).join('');
     var m = TYPES[type] || ['', ''];
@@ -416,25 +457,22 @@ var MB = (function () {
     resEl.style.display = 'block';
     resEl.innerHTML = h;
     window.scrollTo(0, 0);
-    resEl.querySelector('.next').onclick = function () {
-      answers = items.map(function () { return 0; });
-      page = 0;
-      resEl.style.display = 'none';
-      quizEl.style.display = 'block';
-      render();
-    };
+    resEl.querySelector('.next').onclick = start;
   }
 
   function start() {
-    answers = items.map(function () { return 0; });
-    page = 0;
+    load();
     resEl.style.display = 'none';
     resEl.innerHTML = '';
     quizEl.style.display = 'block';
     render();
   }
 
-  return { start: start };
+  function active() {
+    return resEl.style.display === 'none' && answers.some(function (v) { return v > 0; });
+  }
+
+  return { start: start, active: active };
 })();
 
 var VIEWS = ['hub', 'bigfive', 'mbti'];
@@ -444,14 +482,29 @@ var TITLES = {
   mbti: 'Тест «16 типов»'
 };
 
-function route() {
-  var h = (location.hash || '').replace(/^#\/?/, '');
-  var view = TITLES[h] ? h : 'hub';
+var cur = null;
+
+function show(view) {
   VIEWS.forEach(function (v) { document.getElementById(v).style.display = v === view ? 'block' : 'none'; });
   document.title = TITLES[view];
   if (view === 'bigfive') BF.start();
   else if (view === 'mbti') MB.start();
+  cur = view;
   window.scrollTo(0, 0);
+}
+
+function route() {
+  var h = (location.hash || '').replace(/^#\/?/, '');
+  var view = TITLES[h] ? h : 'hub';
+  if (view === cur) return;
+  if (cur === 'bigfive' || cur === 'mbti') {
+    var mod = cur === 'bigfive' ? BF : MB;
+    if (mod.active() && !window.confirm('Выйти из теста? Ответы сохранятся — сможешь продолжить с того же места.')) {
+      try { history.replaceState(null, '', '#/' + cur); } catch (e) { location.hash = '#/' + cur; }
+      return;
+    }
+  }
+  show(view);
 }
 
 window.addEventListener('hashchange', route);
